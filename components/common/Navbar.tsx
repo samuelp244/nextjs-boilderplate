@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useAuthStore } from "@/hooks/useAuth";
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
+import ThemeToggle from "../ui/theme-toggle";
 
 export default function Navbar() {
   const { user, signOut, isLoggedIn } = useAuthStore();
   const router = useRouter();
   
   return (
-    <nav className="border-border bg-background/95 supports-backdrop-filter:bg-background/60 border-b backdrop-blur">
-      <div className="container flex h-16 items-center justify-between">
+    <nav className="border-border bg-background/95 supports-backdrop-filter:bg-background/60 border-b backdrop-blur sticky top-0">
+      <div className="container flex h-14 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="text-xl font-bold">
             SamX<span className="text-primary">Codes</span>
@@ -34,6 +35,7 @@ export default function Navbar() {
                 {user.email}
               </span>
               <Button
+                size="sm"
                 variant="outline"
                 onClick={() => {
                   signOut();
@@ -45,12 +47,13 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Button variant="outline" onClick={() => router.push("/signin")}>
+              <Button size="sm" variant="outline" onClick={() => router.push("/signin")}>
                 Sign In
               </Button>
-              <Button onClick={() => router.push("/signup")}>Sign Up</Button>
+              <Button size="sm" onClick={() => router.push("/signup")}>Sign Up</Button>
             </>
           )}
+          <ThemeToggle />
         </div>
       </div>
     </nav>
