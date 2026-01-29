@@ -45,7 +45,7 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Button variant="outline" onClick={() => router.push("/signin")}>
+              <Button variant="outline" onClick={() => router.push("/login")}>
                 Sign In
               </Button>
               <Button onClick={() => router.push("/signup")}>Sign Up</Button>

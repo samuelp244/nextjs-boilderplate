@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { useAuthStore } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email"),
@@ -21,6 +22,7 @@ const loginSchema = z.object({
 export function LoginForm() {
   const { signIn, isLoading } = useAuthStore();
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,13 +40,14 @@ export function LoginForm() {
     }
 
     await signIn(data.email as string, data.password as string);
+    router.replace("/");
   };
 
   return (
     <Card className="mx-auto w-[400px] max-w-full">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">Welcome back</CardTitle>
-        <CardDescription>Sign in to your account to continue</CardDescription>
+        <CardDescription>Enter your credentials below</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={handleSubmit} className="space-y-4">

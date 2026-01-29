@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { useAuthStore } from "@/hooks/useAuth";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const signupSchema = z.object({
   firstName: z.string().min(2, "First name is too short"),
@@ -23,6 +24,7 @@ const signupSchema = z.object({
 export function SignupForm() {
   const { signUp, isLoading } = useAuthStore();
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -46,6 +48,7 @@ export function SignupForm() {
       data.firstName as string,
       data.lastName as string,
     );
+    router.replace("/");
   };
 
   return (
